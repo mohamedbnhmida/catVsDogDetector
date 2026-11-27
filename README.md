@@ -1,16 +1,23 @@
-# cat_dog
+<p align="center"><img src="docs/banner.png" alt="Cat vs Dog" width="100%"></p>
 
-A new Flutter project.
+# Cat vs Dog
 
-## Getting Started
+Flutter app that tells cats from dogs. Take a photo or pick one from the gallery and a TensorFlow Lite model
+classifies it on the device.
 
-This project is a starting point for a Flutter application.
+## How it works
 
-A few resources to get you started if this is your first Flutter project:
+1. The model (`assets/model_unquant.tflite`) and labels (`assets/labels.txt`: Cat, Dog) are loaded at start-up.
+2. **Import from camera** or **Import from gallery** picks an image with `image_picker`.
+3. `Tflite.runModelOnImage` returns the label, shown under the photo.
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+## Tech stack
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+Flutter · `image_picker` · `tflite` (TensorFlow Lite).
+
+## Run
+
+```sh
+flutter pub get
+flutter run
+```
